@@ -1,0 +1,59 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+# fi
+
+source {{ .chezmoi.homeDir }}/.cachyos-zsh-config.zsh
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+# [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+fastfetch
+
+. "$HOME/.local/bin/env"
+
+# Wayland environment configuration for Fcitx5
+export XMODIFIERS=@im=fcitx
+export QT_IM_MODULE=fcitx
+# GTK_IM_MODULE is handled via settings.ini instead of environment variables to avoid breaking Wayland GTK apps.
+# export GTK_IM_MODULE=fcitx
+
+# NVIDIA VA-API hardware acceleration
+export LIBVA_DRIVER_NAME=nvidia
+
+
+
+# Added by Antigravity CLI installer
+export PATH="{{ .chezmoi.homeDir }}/.local/bin:$PATH"
+
+# Initialize Starship Prompt
+eval "$(starship init zsh)"
+
+# mimocode
+export PATH={{ .chezmoi.homeDir }}/.mimocode/bin:$PATH
+
+# bun completions
+[ -s "{{ .chezmoi.homeDir }}/.bun/_bun" ] && source "{{ .chezmoi.homeDir }}/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# opencode
+export PATH={{ .chezmoi.homeDir }}/.opencode/bin:$PATH
+
+# dotenv loader
+if [[ -f "$HOME/.env" ]]; then
+  while IFS= read -r line; do
+    line="${line%%#*}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -z "$line" ]] && continue
+    if [[ "$line" == *"="* ]]; then
+      export "$line"
+    fi
+  done < "$HOME/.env"
+fi
+
+# kimi-code
+export PATH="{{ .chezmoi.homeDir }}/.kimi-code/bin:$PATH"
