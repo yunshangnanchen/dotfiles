@@ -68,7 +68,7 @@ LineSmoothingType=1
 LineSmoothingUseDelayDistance=true
 NumberOfLayersForNewImage=2
 OpenGLFilterMode=3
-ResourceDirectory=/home/lanrhyme/.local/share/krita
+ResourceDirectory=$HOME/.local/share/krita
 ResourceItemsRM.viewMode=1
 ShowEraserOutlineWhilePainting=true
 ShowOutlineWhilePainting=true
@@ -333,9 +333,9 @@ active-profile=LanRhyme
 
 [File Dialogs]
 DontUseNativeFileDialog=true
-SaveAs=/home/lanrhyme/图片/krita/导出
-krita_resources=/home/lanrhyme/下载
-选择要导入的资源库=/home/lanrhyme/下载/TOMBOFNULL-STIPPLE BEAST-V2/KRITA
+SaveAs=$HOME/图片/krita/导出
+krita_resources=$HOME/下载
+选择要导入的资源库=$HOME/下载/TOMBOFNULL-STIPPLE BEAST-V2/KRITA
 
 [GradientChooser]
 global/itemSize=medium
